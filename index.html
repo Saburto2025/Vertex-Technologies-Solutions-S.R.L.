@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vertex Technologies Solutions S.R.L.</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600&family=Manrope:wght@200;300;400;500;600&family=Playfair+Display:ital,wght@1,400&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        base: '#0B1E16',
+                        accent: '#D4FF45',
+                        'accent-hover': '#cbf72d',
+                    },
+                    fontFamily: {
+                        body: ['Manrope', 'sans-serif'],
+                        heading: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background: #0B1E16; color: #E8ECE6; font-family: 'Manrope', sans-serif; }
+        .glow-line { box-shadow: 0 0 15px -3px rgba(212,255,69,0.4); }
+        .card-glow:hover { box-shadow: 0 0 30px -10px rgba(212,255,69,0.2); }
+        .img-overlay { background: linear-gradient(to top, rgba(11,30,22,0.9), rgba(11,30,22,0.4), transparent); }
+        .section-fade { background: linear-gradient(to bottom, rgba(11,30,22,0.0), rgba(11,30,22,0.5) 30%, #0B1E16); }
+        .hero-gradient { background: linear-gradient(to top, #0B1E16, rgba(11,30,22,0.6), rgba(11,30,22,0.2)); }
+        .toast-notification {
+            animation: slideUp 0.4s ease-out, fadeOut 0.4s ease-in 3.6s;
+        }
+        @keyframes slideUp {
+            from { transform: translateY(100%); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        @keyframes fadeOut {
+            from { opacity: 1; }
+            to { opacity: 0; }
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+        .float-animation { animation: float 4s ease-in-out infinite; }
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 8px -2px rgba(212,255,69,0.3); }
+            50% { box-shadow: 0 0 20px -2px rgba(212,255,69,0.5); }
+        }
+        .pulse-glow { animation: pulse-glow 3s ease-in-out infinite; }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Toast Container -->
+    <div id="toast-container" class="fixed bottom-6 right-6 z-50 flex flex-col gap-3"></div>
+
+    <!-- Navigation -->
+    <nav class="sticky top-0 z-40 backdrop-blur-[12px] bg-base/80 border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-6 md:px-10">
+            <div class="flex items-center justify-between h-[72px]">
+                <!-- Logo -->
+                <a href="#hero" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-lg bg-accent/10 border border-accent/20 flex items-center justify-center group-hover:bg-accent/20 transition-colors duration-300">
+                        <iconify-icon icon="solar:code-square-bold" class="text-accent text-xl"></iconify-icon>
+                    </div>
+                    <div>
+                        <span class="text-sm font-medium tracking-tight text-[#E8ECE6]">Vertex</span>
+                        <span class="text-[10px] block text-white/40 tracking-widest uppercase font-light">Technologies</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Nav -->
+                <div class="hidden md:flex items-center gap-8">
+                    <a href="#servicios" class="text-white/60 hover:text-white text-sm font-light transition-colors duration-150">Servicios</a>
+                    <a href="#manifiesto" class="text-white/60 hover:text-white text-sm font-light transition-colors duration-150">Manifiesto</a>
+                    <a href="#diferenciacion" class="text-white/60 hover:text-white text-sm font-light transition-colors duration-150">Diferenciación</a>
+                    <a href="#vision" class="text-white/60 hover:text-white text-sm font-light transition-colors duration-150">Visión</a>
+                    <button onclick="showToast('¡Gracias por su interés! Nos comunicaremos a la brevedad.')" class="bg-accent text-base text-sm font-medium px-5 py-2.5 rounded-lg hover:bg-accent-hover hover:shadow-[0_0_20px_rgba(212,255,69,0.3)] transition-all duration-300">
+                        Contáctenos
+                    </button>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="md:hidden w-10 h-10 rounded-lg border border-white/10 flex items-center justify-center hover:border-accent/30 transition-colors duration-300">
+                    <iconify-icon id="menu-icon" icon="solar:hamburger-menu-linear" class="text-xl text-white/60"></iconify-icon>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden border-t border-white/5 bg-base/95 backdrop-blur-[12px]">
+            <div class="px-6 py-6 flex flex-col gap-4">
+                <a href="#servicios" onclick="closeMobileMenu()" class="text-white/60 hover:text-white text-sm font-light py-2 transition-colors">Servicios</a>
+                <a href="#manifiesto" onclick="closeMobileMenu()" class="text-white/60 hover:text-white text-sm font-light py-2 transition-colors">Manifiesto</a>
+                <a href="#diferenciacion" onclick="closeMobileMenu()" class="text-white/60 hover:text-white text-sm font-light py-2 transition-colors">Diferenciación</a>
+                <a href="#vision" onclick="closeMobileMenu()" class="text-white/60 hover:text-white text-sm font-light py-2 transition-colors">Visión</a>
+                <button onclick="showToast('¡Gracias por su interés! Nos comunicaremos a la brevedad.'); closeMobileMenu();" class="bg-accent text-base text-sm font-medium px-5 py-3 rounded-lg mt-2 hover:bg-accent-hover transition-all duration-300">
+                    Contáctenos
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto border-x border-white/5 relative">
+        <!-- Background Grid Lines -->
+        <div class="hidden md:block absolute inset-0 pointer-events-none">
+            <div class="absolute left-[33.333%] top-0 bottom-0 w-px bg-white/[0.03]"></div>
+            <div class="absolute right-[33.333%] top-0 bottom-0 w-px bg-white/[0.03]"></div>
+        </div>
+
+        <!-- HERO SECTION -->
+        <section id="hero" class="relative py-20 md:py-32 px-6 md:px-10 overflow-hidden">
+            <!-- Hero Background Image -->
+            <div class="absolute inset-0 -z-10">
+                <img src="https://picsum.photos/seed/vertex-tech-hero/1600/900.jpg" alt="" class="w-full h-full object-cover opacity-20">
+                <div class="absolute inset-0 hero-gradient"></div>
+            </div>
+
+            <div class="relative grid md:grid-cols-12 gap-10 md:gap-8 items-center">
+                <div class="md:col-span-7">
+                    <!-- Badge -->
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-accent/20 bg-accent/5 mb-8">
+                        <span class="w-2 h-2 rounded-full bg-accent pulse-glow"></span>
+                        <span class="text-xs font-medium tracking-widest uppercase text-accent/80">Cédula Jurídica: 3102965540</span>
+                    </div>
+
+                    <h1 class="font-heading text-4xl md:text-6xl lg:text-7xl font-medium leading-[1.05] tracking-tight mb-6">
+                        Innovación Tecnológica,<br>
+                        <span class="text-accent">Eficiencia Operativa</span><br>
+                        y Logística Integral
+                    </h1>
+
+                    <p class="text-lg md:text-xl font-light leading-relaxed text-white/60 max-w-xl mb-10">
+                        El core de negocio de <span class="text-[#E8ECE6] font-normal">Vertex Technologies Solutions S.R.L.</span> radica en la optimización e integración absoluta de flujos de trabajo mediante un ecosistema triple: desarrollo de software a la medida, outsourcing de tareas operativas críticas y servicios especializados de mensajería empresarial corporativa.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <a href="#servicios" class="bg-accent text-base text-sm font-medium px-6 py-3.5 rounded-lg hover:bg-accent-hover hover:shadow-[0_0_20px_rgba(212,255,69,0.3)] transition-all duration-300 text-center">
+                            Explorar Servicios
+                        </a>
+                        <a href="#manifiesto" class="border border-white/10 text-white/60 text-sm font-light px-6 py-3.5 rounded-lg hover:border-accent/30 hover:text-white transition-all duration-300 text-center">
+                            Nuestro Manifiesto
+                        </a>
+                    </div>
+                </div>
+
+                <div class="md:col-span-5 md:pl-8">
+                    <!-- Stats Cards -->
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="p-5 rounded-xl border border-white/5 bg-white/[0.02] card-glow transition-all duration-500 float-animation">
+                            <iconify-icon icon="solar:code-square-bold" class="text-accent text-2xl mb-3"></iconify-icon>
+                            <div class="text-2xl font-heading font-medium tracking-tight">3</div>
+                            <div class="text-xs text-white/40 mt-1 font-light">Ejes Estratégicos</div>
+                        </div>
+                        <div class="p-5 rounded-xl border border-white/5 bg-white/[0.02] card-glow transition-all duration-500 float-animation" style="animation-delay: 0.5s;">
+                            <iconify-icon icon="solar:shield-check-bold" class="text-accent text-2xl mb-3"></iconify-icon>
+                            <div class="text-2xl font-heading font-medium tracking-tight">100%</div>
+                            <div class="text-xs text-white/40 mt-1 font-light">Trazabilidad</div>
+                        </div>
+                        <div class="p-5 rounded-xl border border-white/5 bg-white/[0.02] card-glow transition-all duration-500 float-animation" style="animation-delay: 1s;">
+                            <iconify-icon icon="solar:chart-2-bold" class="text-accent text-2xl mb-3"></iconify-icon>
+                            <div class="text-2xl font-heading font-medium tracking-tight">24/7</div>
+                            <div class="text-xs text-white/40 mt-1 font-light">Soporte Continuo</div>
+                        </div>
+                        <div class="p-5 rounded-xl border border-white/5 bg-white/[0.02] card-glow transition-all duration-500 float-animation" style="animation-delay: 1.5s;">
+                            <iconify-icon icon="solar:lock-keyhole-bold" class="text-accent text-2xl mb-3"></iconify-icon>
+                            <div class="text-2xl font-heading font-medium tracking-tight">End</div>
+                            <div class="text-xs text-white/40 mt-1 font-light">to End</div>
+                        </div>
+                    </div>
+
+                    <!-- Target Sectors -->
+                    <div class="mt-6 p-4 rounded-xl border border-accent/10 bg-accent/[0.03]">
+                        <div class="text-xs text-accent/60 font-medium tracking-widest uppercase mb-2">Diseñado para</div>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="text-xs px-3 py-1.5 rounded-full bg-accent/10 text-accent/80 border border-accent/10">Sector Bancario</span>
+                            <span class="text-xs px-3 py-1.5 rounded-full bg-accent/10 text-accent/80 border border-accent/10">Financiero</span>
+                            <span class="text-xs px-3 py-1.5 rounded-full bg-accent/10 text-accent/80 border border-accent/10">Alta Exigencia</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Divider -->
+        <div class="h-px bg-gradient-to-r from-transparent via-accent/20 to-transparent glow-line"></div>
+
+        <!-- DIFFERENTIATOR BANNER -->
+        <section class="py-16 md:py-20 px-6 md:px-10">
+            <div class="max-w-4xl mx-auto text-center">
+                <p class="text-lg md:text-xl font-light leading-relaxed text-white/50">
+                    A diferencia de los esquemas de tercerización e ingeniería tradicionales, <span class="text-accent font-normal">Vertex se posiciona como un socio estratégico y tecnológico global.</span> Combinamos la creación de herramientas digitales nativas con una ejecución operativa y logística impecable, absorbiendo y blindando los procesos de soporte para que nuestros clientes se concentren exclusivamente en su estrategia comercial.
+                </p>
+            </div>
+        </section>
+
+        <!-- Divider -->
+        <div class="h-px bg-gradient-to-r from-transparent via-white/5 to-transparent"></div>
+
+        <!-- SERVICES SECTION -->
+        <section id="servicios" class="py-16 md:py-24 px-6 md:px-10">
+            <div class="mb-16">
+                <span class="text-xs font-mono tracking-widest uppercase text-accent/50 mb-4 block">01</span>
+                <h2 class="font-heading text-3xl md:text-5xl font-medium tracking-tight mb-4">Ejes de Especialización<br><span class="text-accent">Estratégica</span></h2>
+                <div class="h-px w-16 bg-accent/30 mt-6 glow-line"></div>
+            </div>
+
+            <!-- Service 1: Software -->
+            <div class="grid md:grid-cols-12 gap-8 md:gap-12 mb-20">
+                <div class="md:col-span-5">
+                    <div class="relative rounded-xl overflow-hidden aspect-[4/3] group">
+                        <img src="https://picsum.photos/seed/vertex-software-dev/800/600.jpg" alt="Desarrollo de Software" class="w-full h-full object-cover opacity-60 grayscale group-hover:grayscale-0 group-hover:opacity-80 transition-all duration-700 ease-out group-hover:scale-105">
+                        <div class="img-overlay absolute inset-0"></div>
+                        <div class="absolute bottom-4 left-4 right-4">
+                            <span class="text-xs font-mono tracking-widest uppercase text-accent/60">Servicio 01</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="md:col-span-7 flex flex-col justify-center">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-12 h-12 rounded-xl bg-accent/10 border border-accent/20 flex items-center justify-center">
+                            <iconify-icon icon="solar:code-square-bold" class="text-accent text-2xl"></iconify-icon>
+                        </div>
+                        <div>
+                            <h3 class="font-heading text-xl md:text-2xl font-medium tracking-tight">Creación y Desarrollo</h3>
+                            <p class="text-sm text-accent/60 font-light">Software a la Medida</p>
+                        </div>
+                    </div>
+
+                    <div class="space-y-6">
+                        <div class="p-5 rounded-xl border border-white/5 bg-white/[0.02] hover:border-accent/20 transition-colors duration-300">
+                            <div class="flex items-start gap-4">
+                                <iconify-icon icon="solar:server-bold" class="text-accent text-lg mt-1 flex-shrink-0"></iconify-icon>
+                                <div>
+                                    <h4 class="font-heading text-sm font-medium mb-2">Arquitectura Digital Bancaria y Corporativa</h4>
+                                    <p class="text-sm text-white/50 font-light leading-relaxed">Diseñamos, desarrollamos e implementamos plataformas web, aplicaciones móviles y sistemas internos personalizados que se integran perfectamente con el core de la empresa.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="p-5 rounded-xl border border-white/5 bg-white/[0.02] hover:border-accent/20 transition-colors duration-300">
+                            <div class="flex items-start gap-4">
+                                <iconify-icon icon="solar:refresh-circle-bold" class="text-accent text-lg mt-1 flex-shrink-0"></iconify-icon>
+                                <div>
+                                    <h4 class="font-heading text-sm font-medium mb-2">Automatización de Procesos (RPA)</h4>
+                                    <p class="text-sm text-white/50 font-light leading-relaxed">Creación de herramientas tecnológicas para automatizar flujos repetitivos, reduciendo tiempos de procesamiento y eliminando el error humano.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="p-5 rounded-xl border border-white/5 bg-white/[0.02] hover:border-accent/20 transition-colors duration-300">
+                            <div class="flex items-start gap-4">
+                                <iconify-icon icon="solar:settings-bold" class="text-accent text-lg mt-1 flex-shrink-0"></iconify-icon>
+                                <div>
+                                    <h4 class="font-heading text-sm font-medium mb-2">Mantenimiento y Evolución Tecnológica</h4>
+                                    <p class="text-sm text-white/50 font-light leading-relaxed">Soporte continuo, actualización de sistemas y optimización de código bajo metodologías ágiles para garantizar que la infraestructura digital nunca quede obsoleta.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Service 2: Outsourcing -->
+            <div class="grid md:grid-cols-12 gap-8 md:gap-12 mb-20">
+                <div class="md:col-span-7 flex flex-col justify-center md:order-1 order-2">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-12 h-12 rounded-xl bg-accent/10 border border-accent/20 flex items-center justify-center">
+                            <iconify-icon icon="solar:users-group-rounded-bold" class="text-accent text-2xl"></iconify-icon>
+                        </div>
+                        <div>
+                            <h3 class="font-heading text-xl md:text-2xl font-medium tracking-tight">Outsourcing de Tareas</h3>
+                            <p class="text-sm text-accent/60 font-light">Operativas Avanzadas</p>
+                        </div>
+                    </div>
+
+                    <div class="space-y-6">
+                        <div class="p-5 rounded-xl border border-white/5 bg-white/[0.02] hover:border-accent/20 transition-colors duration-300">
+                            <div class="flex items-start gap-4">
+                                <iconify-icon icon="solar:document-bold" class="text-accent text-lg mt-1 flex-shrink-0"></iconify-icon>
+                                <div>
+                                    <h4 class="font-heading text-sm font-medium mb-2">Procesamiento y Gestión Documental Inteligente</h4>
+                                    <p class="text-sm text-white/50 font-light leading-relaxed">Validación, digitalización, indexación y archivo de expedientes de crédito, contratos y documentación corporativa sensible, combinando personal experto con nuestro software de gestión.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="p-5 rounded-xl border border-white/5 bg-white/[0.02] hover:border-accent/20 transition-colors duration-300">
+                            <div class="flex items-start gap-4">
+                                <iconify-icon icon="solar:clipboard-check-bold" class="text-accent text-lg mt-1 flex-shrink-0"></iconify-icon>
+                                <div>
+                                    <h4 class="font-heading text-sm font-medium mb-2">Soporte de Back-Office</h4>
+                                    <p class="text-sm text-white/50 font-light leading-relaxed">Ejecución ágil de flujos operativos internos como la verificación de datos, conciliaciones de cuentas masivas, soporte administrativo y procesamiento de transacciones.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="p-5 rounded-xl border border-white/5 bg-white/[0.02] hover:border-accent/20 transition-colors duration-300">
+                            <div class="flex items-start gap-4">
+                                <iconify-icon icon="solar:shield-warning-bold" class="text-accent text-lg mt-1 flex-shrink-0"></iconify-icon>
+                                <div>
+                                    <h4 class="font-heading text-sm font-medium mb-2">Mitigación de Riesgo Operativo</h4>
+                                    <p class="text-sm text-white/50 font-light leading-relaxed">Implementación de células de trabajo especializadas que garantizan la continuidad del negocio y el cumplimiento normativo en tareas de alta complejidad.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="md:col-span-5 md:order-2 order-1">
+                    <div class="relative rounded-xl overflow-hidden aspect-[4/3] group">
+                        <img src="https://picsum.photos/seed/vertex-outsourcing-ops/800/600.jpg" alt="Outsourcing Operativo" class="w-full h-full object-cover opacity-60 grayscale group-hover:grayscale-0 group-hover:opacity-80 transition-all duration-700 ease-out group-hover:scale-105">
+                        <div class="img-overlay absolute inset-0"></div>
+                        <div class="absolute bottom-4 left-4 right-4">
+                            <span class="text-xs font-mono tracking-widest uppercase text-accent/60">Servicio 02</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Service 3: Mensajería -->
+            <div class="grid md:grid-cols-12 gap-8 md:gap-12">
+                <div class="md:col-span-5">
+                    <div class="relative rounded-xl overflow-hidden aspect-[4/3] group">
+                        <img src="https://picsum.photos/seed/vertex-logistics-corp/800/600.jpg" alt="Mensajería Empresarial" class="w-full h-full object-cover opacity-60 grayscale group-hover:grayscale-0 group-hover:opacity-80 transition-all duration-700 ease-out group-hover:scale-105">
+                        <div class="img-overlay absolute inset-0"></div>
+                        <div class="absolute bottom-4 left-4 right-4">
+                            <span class="text-xs font-mono tracking-widest uppercase text-accent/60">Servicio 03</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="md:col-span-7 flex flex-col justify-center">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-12 h-12 rounded-xl bg-accent/10 border border-accent/20 flex items-center justify-center">
+                            <iconify-icon icon="solar:map-point-wave-bold" class="text-accent text-2xl"></iconify-icon>
+                        </div>
+                        <div>
+                            <h3 class="font-heading text-xl md:text-2xl font-medium tracking-tight">Mensajería Empresarial</h3>
+                            <p class="text-sm text-accent/60 font-light">e Inteligencia Logística</p>
+                        </div>
+                    </div>
+
+                    <div class="space-y-6">
+                        <div class="p-5 rounded-xl border border-white/5 bg-white/[0.02] hover:border-accent/20 transition-colors duration-300">
+                            <div class="flex items-start gap-4">
+                                <iconify-icon icon="solar:shield-check-bold" class="text-accent text-lg mt-1 flex-shrink-0"></iconify-icon>
+                                <div>
+                                    <h4 class="font-heading text-sm font-medium mb-2">Mensajería Corporativa Dedicada y de Alta Seguridad</h4>
+                                    <p class="text-sm text-white/50 font-light leading-relaxed">Distribución blindada y oportuna de correspondencia de alta prioridad, valores, contratos, estados de cuenta y tarjetas plásticas de crédito/débito.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="p-5 rounded-xl border border-white/5 bg-white/[0.02] hover:border-accent/20 transition-colors duration-300">
+                            <div class="flex items-start gap-4">
+                                <iconify-icon icon="solar:route-bold" class="text-accent text-lg mt-1 flex-shrink-0"></iconify-icon>
+                                <div>
+                                    <h4 class="font-heading text-sm font-medium mb-2">Gestión de Valija Empresarial Interconectada</h4>
+                                    <p class="text-sm text-white/50 font-light leading-relaxed">Circuitos logísticos programados para el intercambio fluido de documentación interna entre sucursales, oficinas centrales y centros de distribución.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="p-5 rounded-xl border border-white/5 bg-white/[0.02] hover:border-accent/20 transition-colors duration-300">
+                            <div class="flex items-start gap-4">
+                                <iconify-icon icon="solar:map-arrow-right-bold" class="text-accent text-lg mt-1 flex-shrink-0"></iconify-icon>
+                                <div>
+                                    <h4 class="font-heading text-sm font-medium mb-2">Trazabilidad y Control Digital</h4>
+                                    <p class="text-sm text-white/50 font-light leading-relaxed">Monitoreo en tiempo real mediante sistemas propios de rastreo, confirmación de entregas con firma digital y reportes automáticos de estado, garantizando total transparencia en la cadena de custodia.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Divider -->
+        <div class="h-px bg-gradient-to-r from-transparent via-accent/20 to-transparent glow-line"></div>
+
+        <!-- MANIFESTO SECTION -->
+        <section id="manifiesto" class="py-16 md:py-24 px-6 md:px-10">
+            <div class="mb-16">
+                <span class="text-xs font-mono tracking-widest uppercase text-accent/50 mb-4 block">02</span>
+                <h2 class="font-heading text-3xl md:text-5xl font-medium tracking-tight mb-4">Manifiesto<br><span class="text-accent">de Valor</span></h2>
+                <div class="h-px w-16 bg-accent/30 mt-6 glow-line"></div>
+            </div>
+
+            <!-- Quote -->
+            <div class="relative p-8 md:p-12 rounded-2xl border border-accent/10 bg-accent/[0.02] mb-16">
+                <iconify-icon icon="solar:chat-square-like-bold" class="text-accent/20 text-5xl absolute top-6 left-6"></iconify-icon>
+                <blockquote class="relative z-10">
+                    <p class="text-lg md:text-2xl font-light leading-relaxed text-white/70 italic">
+                        "No solo desarrollamos código, ejecutamos tareas o entregamos correspondencia; <span class="text-accent font-normal not-italic">conectamos la estrategia con la operación.</span> En Vertex transformamos los desafíos tecnológicos, logísticos y administrativos en flujos de trabajo unificados, ágiles y completamente automatizados."
+                    </p>
+                </blockquote>
+            </div>
+
+            <!-- Value Synergies -->
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="p-6 md:p-8 rounded-xl border border-white/5 bg-white/[0.02] hover:border-accent/20 card-glow transition-all duration-500 group">
+                    <div class="w-12 h-12 rounded-xl bg-accent/10 border border-accent/20 flex items-center justify-center mb-6 group-hover:bg-accent/20 transition-colors duration-300">
+                        <iconify-icon icon="solar:link-circle-bold" class="text-accent text-2xl"></iconify-icon>
+                    </div>
+                    <h3 class="font-heading text-lg font-medium tracking-tight mb-3">Sinergía Tecnológica y Operativa</h3>
+                    <p class="text-sm text-white/50 font-light leading-relaxed">El software que creamos potencia las operaciones y la logística que ejecutamos, ofreciendo una solución llave en mano única en el mercado.</p>
+                </div>
+
+                <div class="p-6 md:p-8 rounded-xl border border-white/5 bg-white/[0.02] hover:border-accent/20 card-glow transition-all duration-500 group">
+                    <div class="w-12 h-12 rounded-xl bg-accent/10 border border-accent/20 flex items-center justify-center mb-6 group-hover:bg-accent/20 transition-colors duration-300">
+                        <iconify-icon icon="solar:shield-keyhole-bold" class="text-accent text-2xl"></iconify-icon>
+                    </div>
+                    <h3 class="font-heading text-lg font-medium tracking-tight mb-3">Continuidad y Blindaje Integral</h3>
+                    <p class="text-sm text-white/50 font-light leading-relaxed">Procesos y desarrollos alineados con las más estrictas normativas de cumplimiento, ciberseguridad, protección de datos y auditoría financiera.</p>
+                </div>
+
+                <div class="p-6 md:p-8 rounded-xl border border-white/5 bg-white/[0.02] hover:border-accent/20 card-glow transition-all duration-500 group">
+                    <div class="w-12 h-12 rounded-xl bg-accent/10 border border-accent/20 flex items-center justify-center mb-6 group-hover:bg-accent/20 transition-colors duration-300">
+                        <iconify-icon icon="solar:chart-bold" class="text-accent text-2xl"></iconify-icon>
+                    </div>
+                    <h3 class="font-heading text-lg font-medium tracking-tight mb-3">Flexibilidad y Escalabilidad de Costos</h3>
+                    <p class="text-sm text-white/50 font-light leading-relaxed">Transformación de costos fijos de personal, software e infraestructura de transporte en costos variables optimizados, adaptables a la demanda real del negocio.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Divider -->
+        <div class="h-px bg-gradient-to-r from-transparent via-white/5 to-transparent"></div>
+
+        <!-- DIFFERENTIATION TABLE SECTION -->
+        <section id="diferenciacion" class="py-16 md:py-24 px-6 md:px-10">
+            <div class="mb-16">
+                <span class="text-xs font-mono tracking-widest uppercase text-accent/50 mb-4 block">03</span>
+                <h2 class="font-heading text-3xl md:text-5xl font-medium tracking-tight mb-4">Pilares de<br><span class="text-accent">Diferenciación</span></h2>
+                <div class="h-px w-16 bg-accent/30 mt-6 glow-line"></div>
+            </div>
+
+            <!-- Desktop Table -->
+            <div class="hidden md:block rounded-xl border border-white/5 overflow-hidden">
+                <table class="w-full">
+                    <thead>
+                        <tr class="bg-accent/[0.05] border-b border-accent/10">
+                            <th class="text-left px-6 py-4 text-xs font-heading font-medium tracking-widest uppercase text-accent/70">Pilar Estratégico</th>
+                            <th class="text-left px-6 py-4 text-xs font-heading font-medium tracking-widest uppercase text-accent/70">Enfoque de Vertex</th>
+                            <th class="text-left px-6 py-4 text-xs font-heading font-medium tracking-widest uppercase text-accent/70">Beneficio para el Cliente</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="border-b border-white/5 hover:bg-white/[0.02] transition-colors duration-300">
+                            <td class="px-6 py-5">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-8 h-8 rounded-lg bg-accent/10 flex items-center justify-center flex-shrink-0">
+                                        <iconify-icon icon="solar:widget-bold" class="text-accent text-sm"></iconify-icon>
+                                    </div>
+                                    <span class="font-heading text-sm font-medium">Ecosistema Integrado</span>
+                                </div>
+                            </td>
+                            <td class="px-6 py-5 text-sm text-white/50 font-light leading-relaxed">Fusión de desarrollo de software con operación de back-office y logística física bajo un mismo proveedor.</td>
+                            <td class="px-6 py-5 text-sm text-white/50 font-light leading-relaxed">Centralización del servicio, optimización de costos y eliminación de brechas de comunicación entre sistemas y humanos.</td>
+                        </tr>
+                        <tr class="border-b border-white/5 hover:bg-white/[0.02] transition-colors duration-300">
+                            <td class="px-6 py-5">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-8 h-8 rounded-lg bg-accent/10 flex items-center justify-center flex-shrink-0">
+                                        <iconify-icon icon="solar:bolt-bold" class="text-accent text-sm"></iconify-icon>
+                                    </div>
+                                    <span class="font-heading text-sm font-medium">Innovación y Agilidad</span>
+                                </div>
+                            </td>
+                            <td class="px-6 py-5 text-sm text-white/50 font-light leading-relaxed">Capacidad técnica para codificar soluciones inmediatas frente a cambios imprevistos en rutas de mensajería o flujos administrativos.</td>
+                            <td class="px-6 py-5 text-sm text-white/50 font-light leading-relaxed">Adaptabilidad absoluta ante emergencias operativas o picos estacionales de demanda de trabajo.</td>
+                        </tr>
+                        <tr class="hover:bg-white/[0.02] transition-colors duration-300">
+                            <td class="px-6 py-5">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-8 h-8 rounded-lg bg-accent/10 flex items-center justify-center flex-shrink-0">
+                                        <iconify-icon icon="solar:verified-check-bold" class="text-accent text-sm"></iconify-icon>
+                                    </div>
+                                    <span class="font-heading text-sm font-medium">Especialización y Confianza</span>
+                                </div>
+                            </td>
+                            <td class="px-6 py-5 text-sm text-white/50 font-light leading-relaxed">Personal y desarrolladores rigurosamente seleccionados y capacitados en normativas bancarias y seguridad de la información.</td>
+                            <td class="px-6 py-5 text-sm text-white/50 font-light leading-relaxed">Certeza total al delegar tanto el manejo de datos críticos en software como el resguardo físico de la documentación.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Mobile Cards -->
+            <div class="md:hidden space-y-6">
+                <div class="p-6 rounded-xl border border-white/5 bg-white/[0.02]">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-lg bg-accent/10 flex items-center justify-center">
+                            <iconify-icon icon="solar:widget-bold" class="text-accent text-lg"></iconify-icon>
+                        </div>
+                        <h3 class="font-heading text-base font-medium">Ecosistema Integrado</h3>
+                    </div>
+                    <div class="space-y-3">
+                        <div>
+                            <span class="text-[10px] font-mono tracking-widest uppercase text-accent/50 block mb-1">Enfoque</span>
+                            <p class="text-sm text-white/50 font-light leading-relaxed">Fusión de desarrollo de software con operación de back-office y logística física bajo un mismo proveedor.</p>
+                        </div>
+                        <div class="h-px bg-white/5"></div>
+                        <div>
+                            <span class="text-[10px] font-mono tracking-widest uppercase text-accent/50 block mb-1">Beneficio</span>
+                            <p class="text-sm text-white/50 font-light leading-relaxed">Centralización del servicio, optimización de costos y eliminación de brechas de comunicación entre sistemas y humanos.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="p-6 rounded-xl border border-white/5 bg-white/[0.02]">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-lg bg-accent/10 flex items-center justify-center">
+                            <iconify-icon icon="solar:bolt-bold" class="text-accent text-lg"></iconify-icon>
+                        </div>
+                        <h3 class="font-heading text-base font-medium">Innovación y Agilidad</h3>
+                    </div>
+                    <div class="space-y-3">
+                        <div>
+                            <span class="text-[10px] font-mono tracking-widest uppercase text-accent/50 block mb-1">Enfoque</span>
+                            <p class="text-sm text-white/50 font-light leading-relaxed">Capacidad técnica para codificar soluciones inmediatas frente a cambios imprevistos en rutas de mensajería o flujos administrativos.</p>
+                        </div>
+                        <div class="h-px bg-white/5"></div>
+                        <div>
+                            <span class="text-[10px] font-mono tracking-widest uppercase text-accent/50 block mb-1">Beneficio</span>
+                            <p class="text-sm text-white/50 font-light leading-relaxed">Adaptabilidad absoluta ante emergencias operativas o picos estacionales de demanda de trabajo.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="p-6 rounded-xl border border-white/5 bg-white/[0.02]">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-lg bg-accent/10 flex items-center justify-center">
+                            <iconify-icon icon="solar:verified-check-bold" class="text-accent text-lg"></iconify-icon>
+                        </div>
+                        <h3 class="font-heading text-base font-medium">Especialización y Confianza</h3>
+                    </div>
+                    <div class="space-y-3">
+                        <div>
+                            <span class="text-[10px] font-mono tracking-widest uppercase text-accent/50 block mb-1">Enfoque</span>
+                            <p class="text-sm text-white/50 font-light leading-relaxed">Personal y desarrolladores rigurosamente seleccionados y capacitados en normativas bancarias y seguridad de la información.</p>
+                        </div>
+                        <div class="h-px bg-white/5"></div>
+                        <div>
+                            <span class="text-[10px] font-mono tracking-widest uppercase text-accent/50 block mb-1">Beneficio</span>
+                            <p class="text-sm text-white/50 font-light leading-relaxed">Certeza total al delegar tanto el manejo de datos críticos en software como el resguardo físico de la documentación.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Divider -->
+        <div class="h-px bg-gradient-to-r from-transparent via-accent/20 to-transparent glow-line"></div>
+
+        <!-- VISION SECTION -->
+        <section id="vision" class="py-16 md:py-24 px-6 md:px-10 relative overflow-hidden">
+            <!-- Background -->
+            <div class="absolute inset-0 -z-10">
+                <img src="https://picsum.photos/seed/vertex-vision-future/1600/800.jpg" alt="" class="w-full h-full object-cover opacity-10">
+                <div class="absolute inset-0 hero-gradient"></div>
+            </div>
+
+            <div class="relative">
+                <div class="mb-16">
+                    <span class="text-xs font-mono tracking-widest uppercase text-accent/50 mb-4 block">04</span>
+                    <h2 class="font-heading text-3xl md:text-5xl font-medium tracking-tight mb-4">Visión de<br><span class="text-accent">Impacto</span></h2>
+                    <div class="h-px w-16 bg-accent/30 mt-6 glow-line"></div>
+                </div>
+
+                <div class="max-w-4xl">
+                    <p class="text-lg md:text-2xl font-light leading-relaxed text-white/60 mb-12">
+                        En conclusión, el propósito central de <span class="text-accent font-normal">Vertex Technologies Solutions S.R.L.</span> es asumir la responsabilidad integral del ecosistema digital, el soporte operativo del día a día y la logística documental de las empresas. De este modo, la banca y las entidades privadas obtienen un <span class="text-[#E8ECE6] font-normal">motor tecnológico y operativo silencioso, veloz y de máxima confianza</span> que trabaja en segundo plano para mantener la organización en constante evolución y movimiento.
+                    </p>
+
+                    <div class="flex flex-wrap gap-4 mb-12">
+                        <div class="flex items-center gap-2 px-4 py-2.5 rounded-full border border-accent/20 bg-accent/5">
+                            <iconify-icon icon="solar:code-square-bold" class="text-accent"></iconify-icon>
+                            <span class="text-sm text-accent/80 font-light">Software</span>
+                        </div>
+                        <div class="flex items-center gap-2 text-white/30">
+                            <span>+</span>
+                        </div>
+                        <div class="flex items-center gap-2 px-4 py-2.5 rounded-full border border-accent/20 bg-accent/5">
+                            <iconify-icon icon="solar:users-group-rounded-bold" class="text-accent"></iconify-icon>
+                            <span class="text-sm text-accent/80 font-light">Operaciones</span>
+                        </div>
+                        <div class="flex items-center gap-2 text-white/30">
+                            <span>+</span>
+                        </div>
+                        <div class="flex items-center gap-2 px-4 py-2.5 rounded-full border border-accent/20 bg-accent/5">
+                            <iconify-icon icon="solar:map-point-wave-bold" class="text-accent"></iconify-icon>
+                            <span class="text-sm text-accent/80 font-light">Logística</span>
+                        </div>
+                        <div class="flex items-center gap-2 text-white/30">
+                            <span>=</span>
+                        </div>
+                        <div class="flex items-center gap-2 px-5 py-2.5 rounded-full bg-accent text-base font-medium">
+                            <iconify-icon icon="solar:star-bold" class="text-base"></iconify-icon>
+                            <span class="text-sm">Vertex</span>
+                        </div>
+                    </div>
+
+                    <button onclick="showToast('¡Gracias por su interés! Un asesor se comunicará con usted pronto.')" class="bg-accent text-base text-sm font-medium px-8 py-4 rounded-lg hover:bg-accent-hover hover:shadow-[0_0_20px_rgba(212,255,69,0.3)] transition-all duration-300 inline-flex items-center gap-2">
+                        Solicitar Consultoría
+                        <iconify-icon icon="solar:arrow-right-up-linear" class="text-lg"></iconify-icon>
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-6 md:px-10 py-12 md:py-16">
+            <div class="grid md:grid-cols-12 gap-10">
+                <div class="md:col-span-5">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-10 h-10 rounded-lg bg-accent/10 border border-accent/20 flex items-center justify-center">
+                            <iconify-icon icon="solar:code-square-bold" class="text-accent text-xl"></iconify-icon>
+                        </div>
+                        <div>
+                            <span class="text-sm font-medium tracking-tight text-[#E8ECE6]">Vertex Technologies Solutions</span>
+                            <span class="text-[10px] block text-white/40 tracking-widest uppercase font-light">S.R.L.</span>
+                        </div>
+                    </div>
+                    <p class="text-sm text-white/40 font-light leading-relaxed max-w-sm mb-4">
+                        Innovación Tecnológica, Eficiencia Operativa y Logística Integral para el sector bancario, financiero y entidades privadas de alta exigencia.
+                    </p>
+                    <p class="text-xs text-white/25 font-mono">Cédula Jurídica: 3102965540</p>
+                </div>
+
+                <div class="md:col-span-3">
+                    <h4 class="text-xs font-heading font-medium tracking-widest uppercase text-white/40 mb-4">Servicios</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#servicios" class="text-sm text-white/50 hover:text-white font-light transition-colors duration-150">Software a la Medida</a></li>
+                        <li><a href="#servicios" class="text-sm text-white/50 hover:text-white font-light transition-colors duration-150">Outsourcing Operativo</a></li>
+                        <li><a href="#servicios" class="text-sm text-white/50 hover:text-white font-light transition-colors duration-150">Mensajería Empresarial</a></li>
+                    </ul>
+                </div>
+
+                <div class="md:col-span-2">
+                    <h4 class="text-xs font-heading font-medium tracking-widest uppercase text-white/40 mb-4">Empresa</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#manifiesto" class="text-sm text-white/50 hover:text-white font-light transition-colors duration-150">Manifiesto</a></li>
+                        <li><a href="#diferenciacion" class="text-sm text-white/50 hover:text-white font-light transition-colors duration-150">Diferenciación</a></li>
+                        <li><a href="#vision" class="text-sm text-white/50 hover:text-white font-light transition-colors duration-150">Visión</a></li>
+                    </ul>
+                </div>
+
+                <div class="md:col-span-2">
+                    <h4 class="text-xs font-heading font-medium tracking-widest uppercase text-white/40 mb-4">Contacto</h4>
+                    <button onclick="showToast('¡Gracias! Le enviaremos información de contacto.')" class="bg-accent text-base text-xs font-medium px-5 py-2.5 rounded-lg hover:bg-accent-hover hover:shadow-[0_0_20px_rgba(212,255,69,0.3)] transition-all duration-300 w-full">
+                        Contáctenos
+                    </button>
+                </div>
+            </div>
+
+            <div class="h-px bg-white/5 mt-10 mb-8"></div>
+
+            <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+                <p class="text-xs text-white/25 font-light">&copy; 2025 Vertex Technologies Solutions S.R.L. Todos los derechos reservados.</p>
+                <div class="flex items-center gap-4">
+                    <span class="text-[10px] text-white/15 font-mono tracking-wider">CJ 3102965540</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const icon = document.getElementById('menu-icon');
+            menu.classList.toggle('hidden');
+            if (menu.classList.contains('hidden')) {
+                icon.setAttribute('icon', 'solar:hamburger-menu-linear');
+            } else {
+                icon.setAttribute('icon', 'solar:close-circle-linear');
+            }
+        }
+
+        function closeMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const icon = document.getElementById('menu-icon');
+            menu.classList.add('hidden');
+            icon.setAttribute('icon', 'solar:hamburger-menu-linear');
+        }
+
+        // Toast Notification
+        function showToast(message) {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = 'toast-notification flex items-center gap-3 px-5 py-4 rounded-xl bg-accent text-base text-sm font-medium shadow-lg';
+            toast.innerHTML = `
+                <iconify-icon icon="solar:check-circle-bold" class="text-lg flex-shrink-0"></iconify-icon>
+                <span>${message}</span>
+            `;
+            container.appendChild(toast);
+            setTimeout(() => {
+                if (toast.parentNode) {
+                    toast.parentNode.removeChild(toast);
+                }
+            }, 4000);
+        }
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Intersection Observer for fade-in animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('section').forEach(section => {
+            section.style.opacity = '0';
+            section.style.transform = 'translateY(20px)';
+            section.style.transition = 'opacity 0.8s ease-out, transform 0.8s ease-out';
+            observer.observe(section);
+        });
+
+        // Make hero visible immediately
+        document.getElementById('hero').style.opacity = '1';
+        document.getElementById('hero').style.transform = 'translateY(0)';
+    </script>
+</body>
+</html>
